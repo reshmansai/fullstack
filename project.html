@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expenses Tracker</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #94a7ba;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #monthYear {
+      font-size: 18px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .tracker {
+      background: rgb(202, 29, 193);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 600px;
+      margin-top: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #c58585;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      background-color: #7d8fce;
+      color: rgb(46, 19, 19);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .expenses-list {
+      margin-top: 25px;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      background: #fafafa;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-left: 5px solid #4CAF50;
+    }
+
+    .summary {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Personal Expenses Tracker</h1>
+    <div id="monthYear"></div>
+  </header>
+
+  <section class="tracker">
+    <form id="expenseForm">
+      <select id="type" required>
+        <option value="" disabled selected>Select type of expense</option>
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Utilities</option>
+        <option>Entertainment</option>
+        <option>Shopping</option>
+        <option>Other</option>
+      </select>
+
+      <input type="date" id="date" required />
+      <input type="number" id="amount" placeholder="Amount in $" min="0" required />
+      <button type="submit">Add Expense</button>
+    </form>
+
+    <div class="expenses-list" id="expensesList"></div>
+    <div class="summary" id="totalExpenses">Total Expenses: $0</div>
+  </section>
+
+  <script>
+    // Display current month and year
+    const now = new Date();
+    const monthYear = now.toLocaleString('default', { month: 'long', year: 'numeric' });
+    document.getElementById("monthYear").innerText = monthYear;
+
+    const expenseForm = document.getElementById("expenseForm");
+    const expensesList = document.getElementById("expensesList");
+    const totalExpenses = document.getElementById("totalExpenses");
+
+    let total = 0;
+
+    expenseForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const type = document.getElementById("type").value;
+      const date = document.getElementById("date").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+
+      if (!type || !date || isNaN(amount)) return;
+
+      total += amount;
+
+      // Create expense item
+      const div = document.createElement("div");
+      div.classList.add("expense-item");
+      div.innerHTML = `
+        <span>${type} - ${new Date(date).toLocaleDateString()}</span>
+        <span>$${amount.toFixed(2)}</span>
+      `;
+      expensesList.appendChild(div);
+
+      totalExpenses.textContent = `Total Expenses: $${total.toFixed(2)}`;
+
+      // Reset form
+      expenseForm.reset();
+    });
+  </script>
+</body>
+</html>
